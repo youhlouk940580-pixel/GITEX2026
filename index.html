@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GITEX Korean Blockchain Companies | Overview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .table-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+        }
+        
+        .company-row:hover {
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+        
+        .logo-container {
+            width: 68px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+        
+        .product-badge {
+            font-size: 0.75rem;
+            padding: 2px 10px;
+            border-radius: 9999px;
+            background-color: #f1e7ff;
+            color: #6b21a8;
+            font-weight: 600;
+        }
+        
+        .booth-badge {
+            background: linear-gradient(135deg, #166534 0%, #4ade80 100%);
+            color: white;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+        }
+        
+        .modern-table {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 py-8 px-4">
+    <div class="max-w-[1280px] mx-auto">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800">Korean Blockchain Innovators</h1>
+                <p class="text-slate-500 mt-1">GITEX Exhibition • Clear Overview</p>
+            </div>
+           <div class="text-right">
+                <div class="inline-flex items-center gap-x-3 bg-white px-4 py-2.5 rounded-2xl shadow-sm border border-slate-200">
+                    
+                    <!-- KOTRA 로고 (크기 확대) -->
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxAQDxUSERAVEBEVFxIZFhAXGRcQHhEQGRcWGRcXGBoeKCshHx4lHxgYITIhMSo3LjEwGiszOTMtNyotLisBCgoKDg0OGxAQGS8gICUtNysrKy0tKysuKzcvLy0tLS0tLSstLS0tLS0rLSstLS0tLSsrNy0tLS0tLTctNystOP/AABEIAMgAyAMBIgACEQEDEQH/xAAcAAEAAQUBAQAAAAAAAAAAAAAABQIDBAYHAQj/xABJEAACAgECBAQCBAoEDAcAAAABAgADEQQSBQYTISIxQVEHYRQycYEWIyRCUmKRkqHRF0SEwzM0U1Rjc6Kxs8LS4TVDcoKDk7L/xAAYAQEBAQEBAAAAAAAAAAAAAAAAAgMBBP/EACYRAQACAQIGAwADAQAAAAAAAAABAhEDEgQTITFBUTIzUiJh8BT/2gAMAwEAAhEDEQA/AO4xEQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERA8mvc2c3afhvT662N1ept2BWxs25zkj9ITYpyX49f1P+0/3M14fTjU1IrLPVtNaTMOh8tcfq4hR16Q6puZcOApyMZ8ifeS00T4Mf+F//ADW/8s2bmDj2n0NXV1D7VzgKPEzt7KPWc1KY1JrV2ts1iZSsTWOXOd9Nr7enp0uYgZZigVUHzOf4TYNZq66UNlrrWi+bsQoH3mTNbROJjqqLRMZZETRdd8VOGVkhWtux6onb/bKyjSfFnhrnDdar5ugI/wBgtL5Gp+ZRza+2+RMPhnE6NTWLKLVtQ/nKc4PsfY/IyB5h590WhvNF3U3gA+FdwwfLvmRWlpnER1VNoiM5YXDPidodRelCJeHsdUUsqABicDPim7z5f5d1yUa2m587K7UZsDJ2hs9p2rR/FDh1tiVr1tzsqrlAPExAHr856uI4WaTGyJY6Wtu+TdomFxXilOlqNt9grrHmxz5+gAHcn5TUrPivwwHANrfMJ/MzzV072+MZbTesd5b1E0P+lnhn+m/cH85LcI5202qpuurS7pUI7vYUCjwgsVXv3bA8p22leO8ORqVntLZomif0s8M/037g/nPV+K/DCfO4fMp/IzvI1PzJzae29RIjgXMuj1oP0a9bCO5TurAe+04OPnJeZzWYnEqiYns9iInHSIiAiIgeTk3x6/qf9p/uZ1mcm+PX9T/tP9zPTwf3V/3hjr/XK9yBzDRw/ghtuP8A5toSsfWsfC+Efz9JqVFOu5h1xZjtRfNu+zT1ew9z/E/7tp5E5ao4jwTpWjDC2012jzrbC9x8vces1fh+v1vL+uNdi7qz9av82+v0dD7/AD+4z10xuvt+TCc4rns7Zy/wOjQ0LTQu1R3Lert6sx9TOJ/FPmCzU66yncRTQxRU9C47Ox+ecj7J2/gfGKdZSt1D7kbz91b1Vh6EThnxQ4HZpuIWWFT0r2axH9CW7uv2g5+7Ex4P7Z392mv8I29nUOTORdJptPW1tKXahlVnd1Fm1iMlVB7ADymdzByRodXUymiup8HbcihGVvQ9vMfIy1yXzhptZp682ql4VRZUxCneBgkA+YPy95ncwc06TRVM9tylgPDUGBZz6AD5+/lMLTq8zzlcRTa4Xypxm7hmvHiIUP07k9GUMVb7x5ifQmp4bRYdz0V2Nj6zIrHH2kT545c4XdxPiAAU+OzqWsPJELbmP8vnPpLHab8biLRjv5Z8PnE+nzRyhWrcS0ysAym+sFSMgjd5ET6JTg+lUgjTVAgggitAQffynzlwPUDS8Qqe0FRVehf9UK/i/Z3n0lpuI02qGrtR1PkVZWzK47OazHpzh8YloPxyJ+g0j064/wCHZIX4N8B0uoS+2+lLmRkVQ43hRgk+E9pM/HP/ABKj/Xj/AIbyz8Cv8X1P+sT/APMROOE6eyYzrdW+fg7of8z0/wD9Vf8AKZVeiqSs1LUi1YINYVVUg+Y2+XfvMmaP8YdXbVww9MlQ9iI5H+TIYkfYSAPvnipE3tFc93otMVjOGVrNfwGo7XOiDDzASt8fbtBkZr9dy1chVjphkfWWvpsPsZVBmifC7hGg1V9g1hUlVXp1M3TD5J3HzGcdu3znUfwP4N/m9P7x/nPVqUrpWxmcsa2m8ZxDh3BNWdNxCt6XJCXAKw7b0347/Ij/AHz6cnzA1arxDaoAUajCgeiiztPp8SuP71n+nOG8w9iIngeoiIgIiIHk13m3lDT8T6fXexelv27Cq537c5yD+iJsUTtbTWcw5MRMYlEcs8v1cPo6FLOybmbLkE5OM+QHtKOaeW6OIUGq0YIyUtHnW/uPl7j1/jJqJ3fbduz1c2xjHh8+6TVa7l/XFWGVP1k/M1FXfDKff5+k7LoNXouLaTcFW+lvrVuMlH9iPRh7/eJlcb4FptagTU1C1VOVySpU/IjBmPwPlXR6Jy+mqNRYYbx2MGHzBJE31Nat4i2MWZ007VnHhrOu+EfD3Oa3up/VDBwP3gT/ABlGk+EGhU5e2+z9XKID+wZ/jOiRI/6NTGNyuVT0j+D8F02jr6enqWpfXHmx92Y9yftkjPJ7MZmZnMriMdmp8wfD/Qa2w2ujV2n6z1nZuPuQQRn54zI3RfCnQ1Wpatt5at0cAsmCVIIz4flN9iaRrakRjPRPLrnOEHzXyzTxKparmdVR94KEA5wR6g+5lPKfKtHDUdKWsYWEMd5U4IGO2AJPRJ3227c9HdsZz5ezG12jrvrau1BZWwwyEZBEyYkqaBqPhLw5mJU31j9FXUgfvAn+Mtf0QcP/AMrqP3k/6Z0OJrz9T9M+VT05/R8JdAjqwt1GVII8SeYOf0Z0CIk31LX+U5VWkV7PYiJCiIiAiIgIiICIiBA858WbR6ZblJAF+lD4XqE0tci2AL6kqSO3eWNJxuxdOuptzZ9JasabS1bGwHHgXfnDMRlmO7aMdvLJl+K8NXUIiuxAS2i0EY7tVYtij7MqJGPyrXhhXbZUptW6tV2402oGdzVAjsGycqcjxHsMwKL+a1rDizT2rdW+mQ0DY5b6Q+ypkIOCCcj0+qZj8R53q05dbairUqr3r1KQaQRuwAWzYdviwvoR69pmjllCWe257bms01jWnaufo7h60CgYC5z8/Ee8q1fLobUPfXc1TWhOqoWqwOUGAw3qdpxge3YdoFHEOaa6NTXS6drXrRH31ZZrMbSK92/bkgZx/DvKed31FWjtvo1LUNTXY20LU4sOARu3qfLHpjzlF3KKNcX69gU6irUGsCvvdWUIBbbuK+AeHPb9mJjjHDl1WnsoclVtRlJXGQD7ZgRlnEbNLZVpj1tddcLnV8U17UrNYbdjaB/hB6Slua6k1f0exemT1sN1Kn7VqWYsisWUFVJBI9O+DJS7hytqa9QSd9dd1YXtgra1TEn1z+KH7TIbTcm1IyFrneutr2WkitQestiuHYKGbtYe5OYGO3Mlll+iYVWafT3Na299mLaRprXXcASVPZWwf+0v8J5202odF/wa2o9ldjPUcog3EuoYmvw+LxegOcHtLul5VCmjfqbbq9MHWqptgHTapqsOQAWO1sZPt9ub/A+Xxpdqrcz1IuxK2Wrwr5DLhdzYHbz+3MDD4xxjfZojpNWpqt1RqtNZquV16Ftu3dhsH8WB2I7MflirR82izpN9GtWu57a67GKeK5BYduM5APTbBkhxbgo1FmnfqvV9Ht6qqoQh32MniyD22u47Y+t8hLVHLlaVaesO+NPc1qntlnPV7N28vxp/YIGO/N+mWmu47gj0WXt2Gaak2hg4z9bc2zHvn2mL+HenC2F62VkWp9gem3KWWCsEurFVwxG7JGB37iZico6YLqVO5l1W4MpI/FIzO5Wvt2G+x3+1vkJeo4JYlbL9KYswUB+lQMAHvkBcNu8jn7sQMXU8f1C3aRF0pK3m3d462wFViCrBsegbPt85T+FudpXR3sj3XUI4NXivrexcY3ZCnpt4j7S7peVUqWkV2ujU222hgEwxt3dRduNqr4uwAGMfbnKp4BWqVKHYirUW6geXd7GuYqe3l+Ob9ggYF3OVKIu+tkva2yroM1aYsrG5yXJ2bdpU5z+cBjPae6bm9LukKKLLbLRqfADX4G07olgZt23GXGCCc/fLmq5Urd+otjpb1rLlswj7WsRUdNrDBUhR8/nM3TcGCW1WmxnepL0yQiBha1bEkKAO3TAGPvzAi6eaLLb9ItOmY1XpeXLFFat6nRGX635pJz557Ym0yBp5bWs0Gu50NDagg4Vt6X2b7EOR74wR37SegIiICIiAiIgQ/M/ErNNQrVbN73aaoFwSq9W1K9xAIPbdnzkbpOawhuTVlM1W1VC2gPYt1liblQL3If029/Me+JK8xcIXWUrU23aLtPYysu8OtVqOUI/WC4++Ua3gdbLQlSpQlN1duxVCg7Q2VAGAPOBbv5o0yZ3dXwKrWkVWsNOGXcOqQPAcHJB7gdz2jXc1aSl3V3b8V0+o4rd1qVwCrO4GAvfzz6H2mNruAagtqVpvrSrVnNgdC7VsalqY1kMAcqg7Edj7+U81fK2+nV1LYFXUpUi5G7phK1r79/F5ZgZiczaXbazM9fSFZdbK7K222EisqpGW3EEDA7kY85i8S5upq091ortaylA7UNXZU5U52tgr9U4I3eQxHGOWTqLrbRb02ZNGK/Du2W6a+y5WIz4gS4BHbyPeWtby1dqV1DX3ILbtOaENaELUmWbcQTliWI9uw++Bmvx+pLLDZZ060ppsNbV2I6h3sQE++4ptCBd2R67hPfwn0oWxnZ6ukqu62VvUwrY4DhWGSucjI9ph6/lq3UO9r3KlrVaNVKqSqX6a+y9XwT4lyyjb8j379vNXy5dqDZZfcnVetKl6aMFSsWCxicklixA+zECX4bxerUO6JvV6whZLEek7H3bGAcDIO1u/6pkZzFzE+mvrRUD1gK+pck/iKGsWpGH/ALizf+mtpJ1cOK6yzUbuz00VbMeXTe5t2fn1R+yRV/J1F9mps1Ja1tQcYV7KgtAQIle1Ww2PEe/q5gSPEOO0UWGty7OF3sK63u6dRyAz7QdoOD5+eD7SxZzTpAiOGd1epLhsrssKaZhlbHCglQe/n7H2M13U6e7Qlvyg23Waaquz8muuNrVCxUesp23kN3Unzwewlek5KcV0MRS1g0ekotruVrArUqRuQqw/TYEevbuPUJ7V816SouC7sK1rexkrssWupxuV2ZQQFx3z8j7TJt45St3RHUscbN3Tre0V7u672UYXI7/Z38pg28tZr1lauqLqaUqUBcCkLS1Q7Z7jvnEr0fCb9Pc7VW1mm1q3sR0YsrrWlbbGB9VrXsR2Pv5QM3TcZosFBR8/SATUMEFgFLNkfm4HY59SB5ySmpcpcN/KdRqRu6O910qspTbXYRbqGAPfD2+XyQek22AiIgIiICIiAiIgIiIEJzTrXprqZN3e+hSqjJdC3dQPnMRONO2txssqrXTXOUtAqDMtleGz8gT3+cm9dokuCB8+B0sGDjxqcjMscQ4NVezNYCS1VlJAOPxblS33+Ed5UTHlMxOUPXzd4Lj0kdqhQQKreqti2uUGHKr3BB9MeXeV6nmS+vr7tKv5MostxdkGkqWzX4Ms2FbwkDy8+8zPwcqO8vZba1gpDOzDJFTl0xgADuT5CZOp4PVZ19278orFdmD+YFZe3scMZWa+nMWRDcV1Fd2sZKutVU1bHdZs2p0K2K1rggnzODgd/OZV/MirRqrhXuXTqrAZx1AaUtHp4frY9Zd1XLtVjWHqWqLtotRWwtihQm09u3YemD3lPEeWabuoC1laWqq2Vo2xXCrtUntkEDA7eeBnM5mpiy3q+YWrfUZpzVpgN9m7u5atXVUTHc5YDuR/K/o+K3HUrRdQtRap7Ay2dUYVq12nwr38f2fM+lzWcJrKajwGzrjx17tu8hAgAP5vZR3kdwThdw1XXs6gC0tWotdLXbc6MfqeEAbB8zk58hH8cHVs0REhZERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERA//2Q=="  
+                        class="h-10 w-auto object-contain">
+
+                    <!-- 텍스트 -->
+                    <span class="font-semibold text-slate-700 text-sm">KOTRA</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="modern-table bg-white border border-slate-200 overflow-x-auto">
+            <table class="w-full min-w-[1100px]">
+                <thead>
+                    <tr class="table-header text-white">
+                        <th class="px-6 py-5 text-left font-semibold w-20"></th>
+                        <th class="px-6 py-5 text-left font-semi            bold">Company</th>
+                        <th class="px-6 py-5 text-left font-semibold w-40">Website</th>
+                        <th class="px-6 py-5 text-left font-semibold">Main Product / Solution</th>
+                        <th class="px-6 py-5 text-left font-semibold min-w-[380px]">Product Description</th>
+                        <th class="px-6 py-5 text-center font-semibold w-28">Booth No.</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                    
+                    <!-- Recycle Ledger -->
+                    <tr class="company-row">
+                        <td class="px-6 py-5">
+                            <div class="logo-container">
+                                <img src="data:image/jpeg;base64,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" alt="Recycle Ledger Logo" class="max-h-[60px] max-w-[60px] object-contain">
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-800">Recycle Ledger</div>
+                            <div class="text-xs text-slate-500">(리사이클렛저)</div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <a href="https://www.recycleledger.com/" target="_blank" 
+                               class="inline-flex items-center gap-x-1.5 text-emerald-600 hover:text-emerald-700 font-medium text-sm">
+                                <i class="fa-solid fa-link text-xs"></i>
+                                <span>recycleledger.com</span>
+                            </a>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-700">UCO Blockchain Traceability Platform<br>for Biofuel Certification</div>
+                        </td>
+                        <td class="px-6 py-5 text-slate-600 leading-relaxed">
+                            Blockchain + IoT + AI platform providing full traceability of used cooking oil (UCO) from collection to biofuel production. Enables reliable sustainability certification and supports carbon neutrality in the circular economy.
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="booth-badge">H1.2-A20</span>
+                        </td>
+                    </tr>
+
+                    <!-- Leadpoint System -->
+                    <tr class="company-row">
+                        <td class="px-6 py-5">
+                            <div class="logo-container bg-slate-100">
+                                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAC0CAMAAAB4+cOfAAAAq1BMVEX///8ZRJsTQZp5enoAO5gLPpkAKpJyc3M3WaVvcHA1VqIAMpVkeLJ1dnYAOZcALpPv8viXpcukr8+LmcTR1+ja3+xugbf5+fkANJWSk5N+f3/R0dHHzuLw8PDh5O+3t7fi4uKnp6fGxsbY2Ni+vr6HiIhjZGTf39+ur6+VlpajpKS7xNxTba5AX6gAJZF+j7+tuNUsUKFUbq52ibsAIJAAE42Rn8fByeDp7PQiDHK0AAALg0lEQVR4nO2dZ2OiShSG1RHZiSJqCgIhYsGCJqbs3eT//7J7ptAZFYOJyrwfNgrTzsOZM41kazUpqbNUryT9th0la/1XL0l/B79tS6n606iXpEb9t20pVTelgak3ftuWUlUiGOkxEowEI8FkJMEIJMEIJMEIJMEIJMEIJMEIJMEIJMEIJMEIJMEIJMEIdDVgnu5K0tepwPTuc3Rn7DMsm+2pCJfbl3ZJenk9DZjHvBb+97rXssHfTAu3BcAo5W3RPp8GTEfJ3mh97rds0M1k+1sATLM0Kxp/fgzMsH+AZTlgWlcOhvumBJO+rN9LMHlgGpu0EfeD24fOw7a/jo871QPTTY1In296t6koSrM71BsP6+Bot3pg9K+EBf1WvEZlqL+vKwpmmDDg6yWdSxm2t9CnXqsGhtcTaD3MydjUN4+VA6O8Jwx41HOzKsO8eeF1g0kNSjc5BAS6bjCprlTrvWX7jEDXDSYVfEG3rQOtuHIweuYltN52ODyk2isHM1xnzTBen/Xm3pqvHIzSybXk6V+9vScOXzmYnL7E9figd3dVf+1gmuKduF6/sSPaXDuY3fsOrw3h8H31YBr1nVvhfV0Qa64eTF3ZvYf39ZzvNN8D04irgBU/Cabe/LP7jfpt7grq+j0GfEa522lXP4/Md8CkViK3h4P7WTD1Rmu7M9D8a2fzVAIMdKfuzt/CeM/mqwiYer3b7ItDTS/rMpUBA2j0zqPItH5maKoQGIjC7fq//NP6Xib+VgoMVNzUbwZ5XSqTs2JgSN3d1kN2+M5sh1cPDEjRN+kedZ8Ov5UEA2haqSPKTJC5ejCinYVWcm/PqJjHNP483eSdspFlXhJMOtW1g7kR7iwkj7WNinUlAqbWe2jlHTUmRu2vKoKBMWeT8Rp+J9BjBbsS1V2nldj7Vl6SW579dOPPDExX+AbssLv7LGgPGOhQg2e9Td8aUprd1nNqKzjTlPMC013nvcBMX2L+fL3dDPNeSzgUDGHzONh2NpvOdpDeIb8/87VSe/erhMZnJy+MHgxGrOwE6KLAgL4e9Pwe9S0wd61MeZcGBsYPJddpvgPGqGdhXx6YWi/39Z/vgNmU/EbVL4HJfzEqH0y9fkCJm7yGXyQYI+cQSwRG7+wp8+ktt90XCaZ2lz0JEoGpK/r7rmOlf4Jgfplgah+ZuoRgCJr87Uwy6VNEp/oXCqaXGV93gCHbmfpmcJ86dPt67ejidxXPGczX82azeX/vbPvrzAN/SCPYCYayaQ9vHm4Hr+vPz/Xr4Pa9ru+YR583mKeWorClzbCV3qR9TO+47QNDqyVFUcGaac8C9qzBxEKs0kpF0PQ2wSFgiuhSwGT+0t0mlbeyYOp60mW2qdqqCyb1vkJ6Z6nCYJK/Dpv+3asKg0l6zD/pMVypGPORYlBZMKkDstqzHJVYjpfkSz+ZI9VKgWmx92QVpau/peZ3n5We4L09U71/9DMbB4XXSkV1zmB2qODq+ghdKJhC+zFH6TLBFNnBO1IXCSbvuOOMwWxbQ6EauTmPBfNc4JTgDMDcPwp1997Iy3kcGOM5zzXPGMwupUbX74C5rxc4iawOmN62lb8nWW0wdx9tUYSvEhjjKaa7db+jCLFUC8zTf9H/+kJeqdppdaXA5P+5l3xJMAJJMAJdKJiPSoGp1z8eDtTNMTPfCwajHKqj1koXDOZYSTACSTACSTAClQ6GnzpdC5gPvZlU8ldCnl6ah6q9uSowtcFtUtvEb519bW8PVd+4LjBlS4KRYCQYCYZIghFIghFIghFIghFIghFIghFIghFIghFIghFIghFIghFIghFIghHoAsC8FKlW75ak1u1pwPRfymph+8C/r8L0OihJOf+/RDla90vSYO//RiolJSUlJSUlJSUlJSUlJSUl9Wua2rZ7VMaFbTvlNiWUOxv748mpSj9QHsajozL6GNslt4XJ9bAGUvHqV9GYSDsOzFhTDwUzscaHl+tihDRVVRFSC+QqXz8AxsGogHMhIDKaTicrfPVgDKzh6aHF2uAqbM/a8fyjGlaSfqIrTVcz0S03fWGpaWHiA8o/XRj6CTBizTK9xdfUyeH5/QJpC+pXwczwMn1pqSHz4Pz+iQZGojww09F4PAudlMwqRvEYsZiNx6MFBwPzINDUTZxlGZOlP565wVdIYAQ/HMgcPOYRRj7J78ayTjFSI1p2NFly4TP8IPmD1viqtpyGSQx76S8nRpgartpQF73gzPxlQYZZMFOk0mkE83LDpLMKbAUNXFhsmqEhCsbEKhHGZsRujFWax+OXkDonuTV1bszILVVzORcYgSBvIgJ5cM0MKjMxXtWCQsiEa8QrJ2xXKhvYWWSfqazZjPoS44mLILGqLsg3UqtV6CAyA2aCkYahPKTSJlkAAGMNTAhvkwuYzDMoGNY4SBCY4CANSqAp+NzRQtihP5CPVdMkN6CN47mWB8aAiwgvmREwqcEMEoxWKm+cCvb6BBqKgRmTOwgqZaVBj1xhjCxIgx34ZGnQKO87YBziyg7xGzb5QNi0XXcGzaKPYkFaA7N1Z+oFYLQZePPMU5HGyJDmQkd0bE9D7PlFYLAPBjsW0pbQ3WxofaYrARmPeILGPH+FNDZoe7Sd8C84sjOxVlD+FG4ubdaVgJhKes1EZXVB0arnkjEfyqJzaDChUERKgyGVBYQIYV7YDGxgNiLOnccYE6nMrgmfxkGTkBMkoa4RgeFFT1Vk0Syqlgm+tDJCnzlg4DLwQEhRYC4rm/aeZRT/IT3rt7xM4jE1XgA3cKxpRSZGKTAGlBMiIk1ZsC8LlQ4WkWtnwPDxBArAi6A09pgjMEFeALYLTA2cH3HPX1EfCX5Ax/WiSBGBAW7BWIYo9GU46mtBra6KivSlFBh4mCuHCcqexq+TmmfBg8gBQzohTRhVb7MvGTAsyIjBsAkwHZ1c6ipO5DgIha2KwMw0bcSbbdKyIzBeUCuUYR0PZkIiI5OGgrKNCQl0Jm1KmDoDhpjrkCZGxjrM/44AQwIRS2SSDugH3YDEfrwy0mDGLN6zZmP3NGAsM5BHq3V9PLfGWgAmGEKyYCzSpLLA1ByVRXdwEhU+Y16La0GU5/EkAcaLmn0KMODCqQjlwxTFJR2UdaUdHkN78yReANlCqB0JhnjJiLWQaBVen2jBaBeBGWlacnFQOhgWKGIaq/Q+B0NCUHAjDcal7sFZMPGxrAiYyL4RB0PjShTQoWevtGBMDsDY6cBaOphoTKVNIIMMLY2DMVTxqGSyKYeF1HDCxieBRcAsQwNNxM0mLpM0m9+KwBjxLR+jdgowNkbBTNQGk102mwnA1JbwaFg9aTBjHgcmYRsNjw2dQjDBczZimwcjFbHcUBNmQRamCsF+ToiKfhjxkOwYJMjwe7DqKAkMtD6QBkWYUIW1nI1g/Q+Gkq4FFcIgCGBI68gSwZ9NJhMzXBJYI3s6I9fZ44clDF5NpmRey0OmCAyZNK1sexnvJwAGotTSR2F5EFRCi7BqzRZTn3clsuAcT21/Dp5NKvOg2StYnpQGJhQtgs3INbIO4Zw8kyx8kDcnxniY3CX3AzBkwULaFeytkNkZXT5pKrNYBAYWdySlFgfjIlIVLT6asoUT3LnGKuOLMJN9JYU5tMU0n1cKGA/HRBfB4KFkxYwtWjmAgDXj0tDCxZ5t8inDnIPxaHIvmg3a7IrGV4I1lRXMf4CCmmCxTBImjwMmLDcKIhWZWoXYfBVu4jCK+fQbfSLGmC3zPTZg4TkHg4K6nDkOJvWHyEgoqN+2p9F+jD01yG6HbaQz1WosxhjTWHLWCLjixpPHfiQ/Te1FZjfAWcQXlhZK7OlB22IOBhWFKQ3ItnAyNeR8+gnF5jGnEdtvuDydHIx37N7rL+vUYPh+w+Xp1GBMtGvZcMY6MZjYBtCF6cRgwq3Ni5OH54v9qY6VOw/nPlJSUmeu/wHEHYO3nUFVmgAAAABJRU5ErkJggg==" 
+                                alt="Leadpoint System Logo" 
+                                class="max-h-[60px] max-w-[60px] object-contain p-1">
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-800">Leadpoint System, Inc.</div>
+                            <div class="text-xs text-slate-500">(리드포인트시스템)</div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <a href="https://www.leadpoint.co.kr/" target="_blank" 
+                               class="inline-flex items-center gap-x-1.5 text-emerald-600 hover:text-emerald-700 font-medium text-sm">
+                                <i class="fa-solid fa-link text-xs"></i>
+                                <span>leadpoint.co.kr</span>
+                            </a>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-700">Pharmaceutical Cold Chain &amp;<br>Anti-Counterfeit Blockchain + Stablecoin</div>
+                        </td>
+                        <td class="px-6 py-5 text-slate-600 leading-relaxed">
+                            Specialized blockchain solutions for secure pharmaceutical distribution and cold chain management. Uses NFT technology to prevent counterfeit medicines.
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="booth-badge">H1.2-A20</span>
+                        </td>
+                    </tr>
+
+                    <!-- SAVE THE FARMS -->
+                    <tr class="company-row">
+                        <td class="px-6 py-5">
+                            <div class="logo-container bg-slate-100">
+                                <img src="https://www.savethefarms.kr/images/logo.png" alt="SAVE THE FARMS" class="max-h-[60px] max-w-[60px] object-contain p-1">
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-800">SAVE THE FARMS CO.,LTD.</div>
+                            <div class="text-xs text-slate-500">(세이브더팜즈)</div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <a href="https://www.savethefarms.kr/" target="_blank" 
+                               class="inline-flex items-center gap-x-1.5 text-emerald-600 hover:text-emerald-700 font-medium text-sm">
+                                <i class="fa-solid fa-link text-xs"></i>
+                                <span>savethefarms.kr</span>
+                            </a>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-700">Modular Biochar Production &amp;<br>Carbon Credit Platform</div>
+                        </td>
+                        <td class="px-6 py-5 text-slate-600 leading-relaxed">
+                            Converts organic agricultural waste into high-quality biochar. Generates verifiable carbon credits and improves soil health for ESG and regenerative agriculture.
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="booth-badge">H1.2-A20</span>
+                        </td>
+                    </tr>
+
+                    <!-- MarkAny -->
+                    <tr class="company-row">
+                        <td class="px-6 py-5">
+                            <div class="logo-container bg-slate-100">
+                                <img src="data:image/png;base64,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" alt="MarkAny" class="max-h-[60px] max-w-[60px] object-contain p-1">
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-800">MarkAny</div>
+                            <div class="text-xs text-slate-500">(마크애니)</div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <a href="https://www.markany.com/" target="_blank" 
+                               class="inline-flex items-center gap-x-1.5 text-emerald-600 hover:text-emerald-700 font-medium text-sm">
+                                <i class="fa-solid fa-link text-xs"></i>
+                                <span>markany.com</span>
+                            </a>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-700">Blockchain Document Anti-Forgery<br>&amp; DRM Security Solutions</div>
+                        </td>
+                        <td class="px-6 py-5 text-slate-600 leading-relaxed">
+                            Leading information security company offering blockchain-based document integrity, digital watermarking and DRM solutions for logistics and public sector.
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="booth-badge">H1.2-A20</span>
+                        </td>
+                    </tr>
+
+                    <!-- MarinaChain -->
+                    <tr class="company-row">
+                        <td class="px-6 py-5">
+                            <div class="logo-container bg-slate-100">
+                                <img src="data:image/png;base64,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" alt="MarinaChain" class="max-h-[60px] max-w-[60px] object-contain p-1">
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-800">MarinaChain</div>
+                            <div class="text-xs text-slate-500">(마리나체인)</div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <a href="https://www.marinachain.io/" target="_blank" 
+                               class="inline-flex items-center gap-x-1.5 text-emerald-600 hover:text-emerald-700 font-medium text-sm">
+                                <i class="fa-solid fa-link text-xs"></i>
+                                <span>marinachain.io</span>
+                            </a>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-700">AI &amp; Blockchain Maritime<br>Emissions &amp; Logistics Platform</div>
+                        </td>
+                        <td class="px-6 py-5 text-slate-600 leading-relaxed">
+                            AI-powered platform for maritime emissions tracking, EU ETS compliance and smart logistics optimization in the shipping industry.
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="booth-badge">H1.2-A20</span>
+                        </td>
+                    </tr>
+
+                    <!-- SmartM2M -->
+                    <tr class="company-row">
+                        <td class="px-6 py-5">
+                            <div class="logo-container bg-slate-100">
+                                <img src="data:image/jpeg;base64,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" alt="SmartM2M" class="max-h-[60px] max-w-[60px] object-contain p-1">
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-800">SmartM2M</div>
+                            <div class="text-xs text-slate-500">(스마트엠투엠)</div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <a href="https://www.smartm2m.co.kr/" target="_blank" 
+                               class="inline-flex items-center gap-x-1.5 text-emerald-600 hover:text-emerald-700 font-medium text-sm">
+                                <i class="fa-solid fa-link text-xs"></i>
+                                <span>smartm2m.co.kr</span>
+                            </a>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-700">Port Blockchain Platform<br>(ChainPortal) &amp; Smart Port Services</div>
+                        </td>
+                        <td class="px-6 py-5 text-slate-600 leading-relaxed">
+                            Blockchain and AI specialist for smart ports and logistics. Offers vehicle booking, truck scheduling and blockchain data integrity. Meidfun appears as tourism-related extension.
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="booth-badge">H1.2-A20</span>
+                        </td>
+                    </tr>
+
+
+                    <!-- AIPLATFORM -->
+                    <tr class="company-row">
+                        <td class="px-6 py-5">
+                            <div class="logo-container bg-slate-100">
+                                <img src="data:image/png;base64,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" alt="AIPLATFORM" class="max-h-[60px] max-w-[60px] object-contain p-1">
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-800">Medifun CO.,LTD.</div>
+                            <div class="text-xs text-slate-500">(메디펀)</div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <a href="https://medifun.co.kr/" target="_blank" 
+                               class="inline-flex items-center gap-x-1.5 text-emerald-600 hover:text-emerald-700 font-medium text-sm">
+                                <i class="fa-solid fa-link text-xs"></i>
+                                <span>medifun.co.kr</span>
+                            </a>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-700">AI + Blockchain Medical<br>Tourism Platform (MediNomi)</div>
+                        </td>
+                        <td class="px-6 py-5 text-slate-600 leading-relaxed">
+                            Digital healthcare and medical tourism company that provides foreign patients with safe, convenient, and enjoyable medical experiences through AI and blockchain-powered personalized services. Operates the patient-centered platform MediNomi, offering one-stop support including treatment scheduling, 1:1 consultation, reservation & itinerary management, multilingual concierge, and post-treatment follow-up. Combines medical treatment with cultural experiences (“Medi-Fun”) and focuses on high-demand areas such as health checkups, cancer treatment, plastic surgery, Korean medicine, obstetrics/gynecology, dentistry, and ophthalmology. Partners with major Korean hospitals to deliver trustworthy cross-border medical tourism services.
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="booth-badge">H1.2-A20</span>
+                        </td>
+                    </tr>
+
+                    <!-- AIPLATFORM -->
+                    <tr class="company-row">
+                        <td class="px-6 py-5">
+                            <div class="logo-container bg-slate-100">
+                                <img src="data:image/png;base64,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" alt="AIPLATFORM" class="max-h-[60px] max-w-[60px] object-contain p-1">
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-800">AIPLATFORM CO.,LTD.</div>
+                            <div class="text-xs text-slate-500">(에이아이플랫폼)</div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <a href="https://aiplatform.co.kr/" target="_blank" 
+                               class="inline-flex items-center gap-x-1.5 text-emerald-600 hover:text-emerald-700 font-medium text-sm">
+                                <i class="fa-solid fa-link text-xs"></i>
+                                <span>aiplatform.co.kr</span>
+                            </a>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-700">AI + Blockchain Healthcare<br>MyData &amp; Dementia Detection</div>
+                        </td>
+                        <td class="px-6 py-5 text-slate-600 leading-relaxed">
+                            Develops AI software on blockchain for secure medical data management (MyData) and early dementia detection.
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="booth-badge">H1.2-A20</span>
+                        </td>
+                    </tr>
+
+                    <!-- DXWORKS -->
+                    <tr class="company-row">
+                        <td class="px-6 py-5">
+                            <div class="logo-container bg-slate-100">
+                                <img src="data:image/png;base64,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" alt="DXWORKS" class="max-h-[60px] max-w-[60px] object-contain p-1">
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-800">DXWORKS Co., Ltd.</div>
+                            <div class="text-xs text-slate-500">(디엑스워크스)</div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <a href="https://www.dxworks.io/" target="_blank" 
+                               class="inline-flex items-center gap-x-1.5 text-emerald-600 hover:text-emerald-700 font-medium text-sm">
+                                <i class="fa-solid fa-link text-xs"></i>
+                                <span>dxworks.io</span>
+                            </a>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-700">Blockchain + Digital Transformation<br>(DX) &amp; Carbon Neutral Solutions</div>
+                        </td>
+                        <td class="px-6 py-5 text-slate-600 leading-relaxed">
+                            Blockchain &amp; Web3 specialist for enterprise digital transformation. Combines blockchain with AI, Big Data and Cloud for carbon neutrality platforms.
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="booth-badge">H1.2-A20</span>
+                        </td>
+                    </tr>
+
+                    <!-- Blockspoon / Kolleges -->
+                    <tr class="company-row">
+                        <td class="px-6 py-5">
+                            <div class="logo-container bg-slate-100">
+                                <img src="data:image/jpeg;base64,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" alt="Blockspoon" class="max-h-[60px] max-w-[60px] object-contain p-1">
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-800">Blockspoon / Kolleges</div>
+                            <div class="text-xs text-slate-500">(블록스푼)</div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <a href="https://landing.kolleges.net/" target="_blank" 
+                               class="inline-flex items-center gap-x-1.5 text-emerald-600 hover:text-emerald-700 font-medium text-sm">
+                                <i class="fa-solid fa-link text-xs"></i>
+                                <span>kolleges.net</span>
+                            </a>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-700">Blockchain Solutions<br>(details to be confirmed)</div>
+                        </td>
+                        <td class="px-6 py-5 text-slate-600 leading-relaxed">
+                            Blockchain-focused company. Exact focus area under confirmation. Please verify current product portfolio directly with the company.
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="booth-badge">H1.2-A20</span>
+                        </td>
+                    </tr>
+
+                    <!-- DoubleM Social Company -->
+                    <tr class="company-row">
+                        <td class="px-6 py-5">
+                            <div class="logo-container bg-slate-100">
+                                <img src="data:image/png;base64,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" alt="DoubleM Social Company" class="max-h-[60px] max-w-[60px] object-contain p-1">
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-800">DoubleM Social Company Inc.</div>
+                            <div class="text-xs text-slate-500">(더블엠소셜컴퍼니)</div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <a href="https://www.doublemsc.kr/" target="_blank" 
+                               class="inline-flex items-center gap-x-1.5 text-emerald-600 hover:text-emerald-700 font-medium text-sm">
+                                <i class="fa-solid fa-link text-xs"></i>
+                                <span>doublemsc.kr</span>
+                            </a>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="font-semibold text-slate-700">Metaverse Educational Content<br>&amp; Digital Twin Platform</div>
+                        </td>
+                        <td class="px-6 py-5 text-slate-600 leading-relaxed">
+                            Creates immersive metaverse-based educational contents and healthcare digital twin solutions using Web3 technologies.
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="booth-badge">H1.2-A20</span>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-6 text-xs text-slate-500 flex items-center gap-x-2">
+            <i class="fa-solid fa-info-circle"></i>
+            <span>Logos: Replace placeholder icons with official company logos (recommended size: 70×70px, transparent background). Booth numbers will be updated once confirmed.</span>
+        </div>
+    </div>
+</body>
+</html>
